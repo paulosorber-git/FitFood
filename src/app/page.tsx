@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -49,6 +49,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { useClientValue } from '@/lib/hooks/use-client-value';
 
 function getTodayIsoDate(): string {
   const d = new Date();
@@ -153,16 +154,16 @@ export default function HomePage() {
 
   const userGoals = useLiveQuery(() => db.userGoals.get('active'), []);
   const weightLogs = useLiveQuery(() => db.weightLogs.toArray(), []);
-  const [targetsPromptDismissed, setTargetsPromptDismissed] = useState(true);
-
-  useEffect(() => {
+  // Previously dismissed (stored) or dismissed in this session. Server render assumes dismissed.
+  const storedTargetsPromptDismissed = useClientValue(() => {
     try {
-      const dismissed = window.localStorage?.getItem('opencalory-onboard-targets-dismissed') === '1';
-      setTargetsPromptDismissed(dismissed);
+      return window.localStorage?.getItem('opencalory-onboard-targets-dismissed') === '1';
     } catch {
-      setTargetsPromptDismissed(false);
+      return false;
     }
-  }, []);
+  }, true);
+  const [dismissedThisSession, setTargetsPromptDismissed] = useState(false);
+  const targetsPromptDismissed = storedTargetsPromptDismissed || dismissedThisSession;
 
   const showFirstRunTargetsCard =
     !targetsPromptDismissed &&

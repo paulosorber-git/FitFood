@@ -33,6 +33,7 @@ import {
 import { useLoggerStore } from '@/stores/logger-store';
 import { triggerHaptic } from '@/lib/motion';
 import type { FoodLogEntry, UserGoals, WeightLogEntry } from '@/types/nutrition';
+import { useIsClient } from '@/lib/hooks/use-client-value';
 
 const RANGE_OPTIONS = [
   { value: '7', label: '7D' },
@@ -95,14 +96,11 @@ function formatSignedKcal(val: number): string {
 }
 
 export default function TrendsPage() {
-  const [today, setToday] = useState<string>(() => toLocalIsoDate(Date.now()));
-  const [nowMs, setNowMs] = useState<number>(0);
-
-  React.useEffect(() => {
-    const current = Date.now();
-    setNowMs(current);
-    setToday(toLocalIsoDate(current));
-  }, []);
+  // Captured once per visit. `nowMs` stays 0 during the server render, as before.
+  const [mountedAtMs] = useState<number>(() => Date.now());
+  const [today] = useState<string>(() => toLocalIsoDate(mountedAtMs));
+  const isClient = useIsClient();
+  const nowMs = isClient ? mountedAtMs : 0;
 
   const queryStartDate = useMemo(() => offsetIsoDate(today, -89), [today]);
 

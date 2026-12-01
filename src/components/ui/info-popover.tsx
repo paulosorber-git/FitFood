@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { HelpCircle } from 'lucide-react';
+import { useIsClient } from '@/lib/hooks/use-client-value';
 
 export interface InfoPopoverProps {
   label: string;
@@ -44,7 +45,6 @@ export function InfoPopover({
   align = 'left',
 }: InfoPopoverProps) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const [fallbackCoords, setFallbackCoords] = useState<{
     top: number;
     left: number;
@@ -58,12 +58,9 @@ export function InfoPopover({
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
 
+  const mounted = useIsClient();
   const supportsPopover = mounted && detectNativePopover();
   const supportsAnchor = mounted && supportsPopover && detectAnchorPositioning();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   // Sync React `open` state with native Popover API toggle events
   useEffect(() => {
@@ -147,10 +144,7 @@ export function InfoPopover({
   }, [align]);
 
   useLayoutEffect(() => {
-    if (!open || supportsAnchor) {
-      setFallbackCoords(null);
-      return;
-    }
+    if (!open || supportsAnchor) return;
 
     updateFallbackPosition();
 
@@ -173,7 +167,7 @@ export function InfoPopover({
 
   const panelStyle: React.CSSProperties = supportsAnchor
     ? ({ positionAnchor: anchorName } as React.CSSProperties)
-    : fallbackCoords
+    : open && !supportsAnchor && fallbackCoords
       ? {
           position: 'fixed',
           inset: 'auto',

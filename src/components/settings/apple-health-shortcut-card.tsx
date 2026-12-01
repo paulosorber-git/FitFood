@@ -15,6 +15,7 @@ import { db } from '@/lib/db/opencalory-db';
 import { getTodayIsoDate } from '@/stores/logger-store';
 import { KG_TO_LB } from '@/components/weight/weigh-in-drawer';
 import { triggerHaptic } from '@/lib/motion';
+import { useClientValue } from '@/lib/hooks/use-client-value';
 
 export function AppleHealthShortcutCard() {
   const [configured, setConfigured] = useState<boolean | null>(null);
@@ -24,13 +25,10 @@ export function AppleHealthShortcutCard() {
   const [copiedField, setCopiedField] = useState<'url' | 'header' | 'steps' | null>(
     null
   );
-  const [origin, setOrigin] = useState('https://your-opencalory.vercel.app');
-
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.location?.origin) {
-      setOrigin(window.location.origin);
-    }
-  }, []);
+  const origin = useClientValue(
+    () => window.location?.origin || 'https://your-opencalory.vercel.app',
+    'https://your-opencalory.vercel.app'
+  );
 
   const endpointUrl = `${origin}/api/weight/latest?tz=Asia/Manila`;
   const authHeaderSnippet = 'Authorization: Bearer YOUR_SHORTCUT_API_KEY';

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState, useSyncExternalStore } from "react";
 
 export type Theme = "dark" | "light" | "system";
 export type ResolvedTheme = "dark" | "light";
@@ -21,6 +21,32 @@ function getSystemTheme(): ResolvedTheme {
     return "dark";
   }
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function subscribeSystemTheme(onChange: () => void): () => void {
+  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  if (mediaQuery.addEventListener) {
+    mediaQuery.addEventListener("change", onChange);
+    return () => mediaQuery.removeEventListener("change", onChange);
+  }
+  if (mediaQuery.addListener) {
+    mediaQuery.addListener(onChange);
+    return () => mediaQuery.removeListener(onChange);
+  }
+  return () => {};
+}
+
+const noopSubscribe = () => () => {};
+
+function readStoredTheme(storageKey: string): Theme | null {
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved === "dark" || saved === "light" || saved === "system") return saved;
+  } catch {
+    // localStorage unavailable
+  }
+  return null;
 }
 
 function resolveTheme(theme: Theme): ResolvedTheme {
@@ -79,53 +105,27 @@ export function ThemeProvider({
   defaultTheme?: Theme;
   storageKey?: string;
 }) {
-  const [theme, setThemeState] = useState<Theme>(defaultTheme);
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() =>
-    defaultTheme === "light" ? "light" : "dark"
+  // Saved choice is read from localStorage on the client only (server/hydration render uses
+  // the default), which avoids a hydration mismatch without a setState-in-effect.
+  const storedTheme = useSyncExternalStore(
+    noopSubscribe,
+    () => readStoredTheme(storageKey),
+    () => null
   );
+  const [chosenTheme, setChosenTheme] = useState<Theme | null>(null);
+  const theme: Theme = chosenTheme ?? storedTheme ?? defaultTheme;
 
-  // Sync saved localStorage theme after mount to prevent SSR/client hydration mismatch
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    try {
-      const saved = localStorage.getItem(storageKey) as Theme | null;
-      if (saved && (saved === "dark" || saved === "light" || saved === "system")) {
-        setThemeState(saved);
-        const resolved = resolveTheme(saved);
-        setResolvedTheme(resolved);
-        applyThemeClass(resolved);
-        return;
-      }
-    } catch {
-      // localStorage unavailable
-    }
-    const resolved = resolveTheme(defaultTheme);
-    setResolvedTheme(resolved);
-    applyThemeClass(resolved);
-  }, [defaultTheme, storageKey]);
+  // The OS preference is an external store: subscribe to it instead of mirroring it in state.
+  const systemTheme = useSyncExternalStore<ResolvedTheme>(
+    subscribeSystemTheme,
+    getSystemTheme,
+    () => "dark"
+  );
+  const resolvedTheme: ResolvedTheme = theme === "system" ? systemTheme : theme;
 
   useEffect(() => {
-    const resolved = resolveTheme(theme);
-    setResolvedTheme(resolved);
-    applyThemeClass(resolved);
-
-    if (theme === "system" && typeof window !== "undefined" && window.matchMedia) {
-      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-      const handleChange = () => {
-        const updated = mediaQuery.matches ? "dark" : "light";
-        setResolvedTheme(updated);
-        applyThemeClass(updated);
-      };
-
-      if (mediaQuery.addEventListener) {
-        mediaQuery.addEventListener("change", handleChange);
-        return () => mediaQuery.removeEventListener("change", handleChange);
-      } else if (mediaQuery.addListener) {
-        mediaQuery.addListener(handleChange);
-        return () => mediaQuery.removeListener(handleChange);
-      }
-    }
-  }, [theme]);
+    applyThemeClass(resolvedTheme);
+  }, [resolvedTheme]);
 
   const setTheme = (newTheme: Theme) => {
     try {
@@ -133,10 +133,8 @@ export function ThemeProvider({
     } catch {
       // localStorage unavailable
     }
-    const resolved = resolveTheme(newTheme);
-    setThemeState(newTheme);
-    setResolvedTheme(resolved);
-    applyThemeClass(resolved, true);
+    applyThemeClass(resolveTheme(newTheme), true);
+    setChosenTheme(newTheme);
   };
 
   return (

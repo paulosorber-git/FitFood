@@ -147,7 +147,7 @@ export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps
       <nav
         data-testid="bottom-nav"
         aria-label="Bottom Navigation"
-        className="pointer-events-auto bg-background border-t border-border pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
+        className="pointer-events-auto bg-surface-card border-t border-border pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
       >
         <div className="max-w-2xl mx-auto h-16 px-1 sm:px-4 flex items-stretch justify-between">
           <div className="flex items-stretch flex-1 min-w-0">

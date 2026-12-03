@@ -187,6 +187,9 @@ details.more{margin:10px 0 4px}details.more summary{cursor:pointer;font-weight:6
 .cnt small{display:block;font-family:'Schibsted Grotesk',sans-serif;font-size:12px;font-weight:600;color:var(--mut);line-height:1.2;margin-top:4px}
 .tring{position:relative;width:190px;height:190px;margin:12px auto 6px}.tring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .tring .tt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.tring b{font-family:var(--fd);font-size:60px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}.tring span{font-size:14px;color:var(--mut);font-weight:600}
+.tring.cd b{color:var(--foodtx);font-size:96px}
+.plk{margin:8px 0 0;font-size:14px}.plk b{font-family:var(--fd);font-weight:900;font-size:24px;font-variant-numeric:tabular-nums;margin-right:2px}
+@media(prefers-reduced-motion:no-preference){.tring.cd b{animation:cdp 1s steps(1) infinite}}@keyframes cdp{0%{transform:scale(1.06)}30%{transform:none}}
 .pl-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .big{min-height:56px;font-size:18px;border-radius:999px}
 .nextc{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-top:16px}.nextc .fth{width:64px;height:52px;border-radius:12px}
@@ -1033,6 +1036,7 @@ function vProfiel(){
   const rp=String(p.rest||'auto');
   h+=`<h2>Water en vasten</h2><div class="card"><label class="f"><span>Waterdoel per dag (ml)</span><input inputmode="numeric" data-in="pf" data-k="waterGoal" value="${esc(p.waterGoal||'')}" placeholder="automatisch: ${waterGoal()} ml"></label><div class="row sp" style="margin-top:8px"><span class="sm"><b>Vasten-timer</b><br><span class="xs mut">${fastOn()?`Aan · ${esc(p.fastPlan||'16:8')}, eten vanaf ${esc(p.fastStart||'12:00')}`:'Uit'}</span></span><div class="seg" style="margin:0;flex:none"><button class="${fastOn()?'on':''}" data-a="faston">Aan</button><button class="${fastOn()?'':'on'}" data-a="fastoff">Uit</button></div></div></div>`;
   h+=`<h2>Rust tussen sets</h2><div class="card"><div class="chips" style="flex-wrap:wrap">${REST_OPTS.map(([v,l])=>`<button class="chip ${rp===String(v)?'on':''}" data-a="restpref" data-v="${v}">${l}</button>`).join('')}</div><p class="xs mut" style="margin:8px 0 0">${rp==='auto'?'Automatisch: korter bij afvallen en core, langer bij zware oefeningen voor spieropbouw.':'Geldt voor al je schema\'s.'} Per oefening pas je het aan in de schema-editor of tijdens de training.</p></div>`;
+  h+=`<h2>Training automatisch laten lopen</h2><div class="card"><div class="row sp"><span class="sm"><b>Automatisch doorlopen</b><br><span class="xs mut">${AUTO()?'Aan':'Uit'}</span></span><div class="seg" style="margin:0;flex:none"><button class="${AUTO()?'on':''}" data-a="autorun" data-v="1">Aan</button><button class="${AUTO()?'':'on'}" data-a="autorun" data-v="0">Uit</button></div></div><p class="xs mut" style="margin:8px 0 0">Voor alle trainingen. Na het starten tel je 10 seconden af, daarna start de oefening vanzelf. Tussen oefeningen heb je minstens 10 seconden. Oefeningen op tijd lopen vanzelf door, zonder op Klaar of Start timer te tikken. Bij herhalingen tik je zelf op Set klaar.</p></div>`;
   h+=`<h2>Blessures of klachten</h2><div class="card"><p class="sm mut">Automatische schema's laten oefeningen die deze plek zwaar belasten weg en kiezen waar mogelijk oefeningen die er helemaal niet op drukken.</p><div class="chips" style="flex-wrap:wrap">${Object.entries(INJ).map(([k,v])=>`<button class="chip ${(p.inj||[]).includes(k)?'on':''}" data-a="inj" data-k="${k}">${v}</button>`).join('')}</div><p class="xs mut" style="margin:8px 0 0">Heb je pijn tijdens een oefening, stop dan en overleg met een fysiotherapeut of huisarts.</p></div>`;
   h+=`<h2>Jouw berekening</h2><div class="card" id="calc">${calcHtml()}</div>`;
   h+=p.set?`<button class="pri full" data-a="pfonly">Profiel opslaan</button><button class="full" style="margin-top:8px" data-a="pfsave">Nieuw trainings- en voedingsschema maken</button><p class="xs mut" style="margin:6px 2px 0">Je profiel wordt bewaard terwijl je typt. Een nieuw schema komt naast je eigen schema's; schema's die je zelf hebt aangepast blijven altijd staan.</p>`:`<button class="pri full" data-a="pfsave">Opslaan en mijn schema's maken</button>`;
@@ -1436,6 +1440,13 @@ window.__fig={figSVG,EXR,ANIM};
 /* ---------- Trainingsspeler ---------- */
 let PL=null,plT=0,actx=null;
 function beep(n){try{if(!actx)return;for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*0.28;o.frequency.value=i===n-1?1046:784;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.22);o.start(t);o.stop(t+0.24)}}catch(e){}}
+function tick(f,len){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.4,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+len);o.start(t);o.stop(t+len+0.02)}catch(e){}}
+const PREP=10,AUTO=()=>!!S.profile.autoRun;
+/* Verbrande kcal van alle al gedane sets van deze training (zelfde formule als workoutKcal, zonder warming-up) */
+function plKcal(){const w=plW(),dd=w.dd,wk=plWk(),kg=+num(S.profile.kg)||75,hi=dd.kind==='hiit';let k=0;
+  dd.ex.forEach((x,i)=>{const e=EX[x.id];if(!e)return;const n=((wk.sets||{})[i]||[]).filter(Boolean).length;if(!n)return;const ws=secsOf(x)||(e.g==='cardio'?600:40),rest=+x.rest||0;
+    const met=hi?8:e.g==='cardio'?(MET_EX[x.id]||7):e.g==='mobiliteit'?2.5:5;k+=(met-1)*kg*n*(ws+rest+(hi||e.g==='cardio'?0:20))/3600});
+  return Math.round(k)}
 const secsOf=x=>{const r=String(x.reps||''),m=r.match(/(\d+)/),v=m?+m[1]:0;if(/min/i.test(r))return v*60;if(/(^|\d|\s)s\b|sec/i.test(r))return v;return 0};
 const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+pad(s%60)};
 const plW=()=>todaysWorkout(PL.date);
@@ -1449,12 +1460,13 @@ function startPlayer(date){
   let found=false;
   if(w.dd.circuit){const R=w.dd.circuit.rounds||1;for(let r=0;r<R&&!found;r++)for(let e=0;e<w.dd.ex.length;e++)if(r<(+w.dd.ex[e].sets||1)&&!(wk.sets[e]||[])[r]){PL.ei=e;PL.si=r;found=true;break}}
   else for(let e=0;e<w.dd.ex.length&&!found;e++)for(let s2=0;s2<(+w.dd.ex[e].sets||1);s2++)if(!(wk.sets[e]||[])[s2]){PL.ei=e;PL.si=s2;found=true;break}
-  plWork();$('#player').hidden=false;document.body.style.overflow='hidden';
+  if(AUTO())plPrep();else plWork();$('#player').hidden=false;document.body.style.overflow='hidden';
   clearInterval(plT);plT=setInterval(plTick,200);
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{if(PL)PL.lock=l}).catch(()=>{})}catch(e){}
 }
-function plWork(){const x=plEx(),t=secsOf(x);Object.assign(PL,{phase:'work',reps:0,timed:t>0,total:t,left:t,end:0});plRender()}
-function plRest(sec){if(!sec){plAdvance();return}Object.assign(PL,{phase:'rest',total:sec,left:sec,end:Date.now()+sec*1000});plRender()}
+function plWork(){const x=plEx(),t=secsOf(x);Object.assign(PL,{phase:'work',reps:0,timed:t>0,total:t,left:t,end:AUTO()&&t>0?Date.now()+t*1000:0,cd:99});if(PL.end)beep(1);plRender()}
+function plPrep(){Object.assign(PL,{phase:'prep',total:PREP,left:PREP,end:Date.now()+PREP*1000,cd:99});plRender()}
+function plRest(sec){if(AUTO())sec=Math.max(PREP,sec||0);if(!sec){plAdvance();return}Object.assign(PL,{phase:'rest',total:sec,left:sec,end:Date.now()+sec*1000,cd:99});plRender()}
 function plNextPos(){const w=plW(),x=plEx();if(w.dd.circuit){const n=w.dd.ex.length,R=w.dd.circuit.rounds||1;let ei=PL.ei,si=PL.si;for(let k=0;k<n*R;k++){ei++;if(ei>=n){ei=0;si++}if(si>=R)return null;if(si<(+w.dd.ex[ei].sets||1))return {ei,si}}return null}if(PL.si+1<(+x.sets||1))return {ei:PL.ei,si:PL.si+1};if(PL.ei+1<w.dd.ex.length)return {ei:PL.ei+1,si:0};return null}
 function plAdvance(){const n=PL.next;if(!n){plDone();return}PL.ei=n.ei;PL.si=n.si;plWork()}
 function plSetDone(){
@@ -1471,20 +1483,26 @@ function plTick(){
   if(!PL||PL.phase==='done')return;
   if(PL.end){PL.left=(PL.end-Date.now())/1000;
     const el=$('#pltime');if(el)el.textContent=fmtT(PL.left);const r=$('#plring');if(r){const C=2*Math.PI*84;r.setAttribute('stroke-dasharray',`${(C*Math.max(0,PL.left)/PL.total).toFixed(1)} ${C.toFixed(1)}`)}
-    if(PL.left<=3.2&&PL.left>0&&!PL.warned){PL.warned=1}
-    if(PL.left<=0){PL.end=0;PL.warned=0;if(PL.phase==='work'){beep(2);plSetDone()}else{beep(2);plAdvance()}}}
+    const sl=Math.ceil(PL.left);
+    if(PL.left>0&&sl!==PL.cd){if(sl===10&&PL.total>10)tick(660,.35);if(sl<=5){tick(880,.12);const tr=document.querySelector('.tring');if(tr)tr.classList.add('cd');if(el)el.textContent=sl}PL.cd=sl}
+    else if(PL.left>0&&sl<=5&&el)el.textContent=sl;
+    if(PL.left<=0){PL.end=0;PL.warned=0;if(PL.phase==='work'){beep(2);plSetDone()}else if(PL.phase==='prep'){plWork()}else{beep(2);plAdvance()}}}
 }
+const plKcalLine=()=>`<p class="plk"><b>${plKcal()}</b> kcal verbrand <span class="mut">tot nu toe</span></p>`;
+const plAutoChip=()=>`<div style="text-align:center;margin-top:10px"><button class="chip ${AUTO()?'on':''}" data-a="plauto" aria-pressed="${AUTO()}">Automatisch doorlopen: ${AUTO()?'aan':'uit'}</button></div>`;
 function plRender(){
   const w=plW(),dd=w.dd,x=plEx(),e=EX[x.id],tot=dd.ex.reduce((s2,y)=>s2+(+y.sets||1),0),wk=plWk(),doneN=Object.values(wk.sets).reduce((s2,a)=>s2+a.filter(Boolean).length,0);
   let h=`<div class="in"><div class="pl-top"><button data-a="plclose" aria-label="Training stoppen">✕</button><div class="grow"><div class="bar"><i style="width:${tot?doneN/tot*100:0}%;background:var(--acc)"></i></div><small class="mut">${PL.phase==='done'?'Klaar':`Oefening ${PL.ei+1} van ${dd.ex.length}`}</small></div>${PL.phase==='work'?'<button data-a="plskip">Sla over</button>':''}</div>`;
   if(PL.phase==='done'){
-    h+=`<div style="text-align:center;padding:30px 0">${(()=>{const e0=EX[dd.ex[0].id];return `<div class="pl-fig${hasVid(e0)?' vdemo':''}">${hasVid(e0)?vidTag(e0):figSVG(e0.id,{anim:1})}</div>`})()}<h2 class="pl-name">Training klaar!</h2><p class="mut">${esc(dd.name)} · ${Math.round(PL.dur/60000)} minuten · ${doneN} sets</p><button class="pri full big" data-a="plclose" style="margin-top:16px">Afsluiten</button></div></div>`;
+    h+=`<div style="text-align:center;padding:30px 0">${(()=>{const e0=EX[dd.ex[0].id];return `<div class="pl-fig${hasVid(e0)?' vdemo':''}">${hasVid(e0)?vidTag(e0):figSVG(e0.id,{anim:1})}</div>`})()}<h2 class="pl-name">Training klaar!</h2><p class="mut">${esc(dd.name)} · ${Math.round(PL.dur/60000)} minuten · ${doneN} sets · ca. ${plKcal()} kcal verbrand</p><button class="pri full big" data-a="plclose" style="margin-top:16px">Afsluiten</button></div></div>`;
+  }else if(PL.phase==='prep'){
+    h+=`<div class="pl-fig${hasVid(e)?' vdemo':''}">${hasVid(e)?vidTag(e):figSVG(e.id,{anim:1})}</div><h2 class="pl-name">${esc(e.n)}</h2><p class="mut" style="margin:0">${dd.circuit?`Ronde ${PL.si+1} van ${dd.circuit.rounds}`:`Set ${PL.si+1} van ${x.sets}`} · ${esc(x.reps)}</p>${plKcalLine()}<div class="tring">${ringSvg(PL.total?PL.left/PL.total:1,'var(--food)')}<div class="tt"><span>Maak je klaar</span><b id="pltime">${fmtT(PL.left)}</b></div></div><div class="pl-btns"><button class="big" data-a="pltimer">${PL.end?'Pauze':'Verder'}</button><button class="big pri" data-a="plgo">Nu starten</button></div>${plAutoChip()}</div>`;
   }else if(PL.phase==='rest'){
     const n=PL.next,nx=dd.ex[n.ei],ne=EX[nx.id];
-    h+=`<div class="tring">${ringSvg(1,'var(--food)')}<div class="tt"><span>Rust</span><b id="pltime">${fmtT(PL.left)}</b></div></div><div class="pl-btns"><button class="big" data-a="plplus">+15 s</button><button class="big pri" data-a="plskiprest">Ga door</button></div><div class="chips" style="justify-content:center;flex-wrap:wrap;margin:10px 0 0">${[15,30,60,90,120].map(v=>`<button class="chip ${+x.rest===v?'on':''}" data-a="plrestset" data-v="${v}">${fmtRest(v)}</button>`).join('')}</div><p class="xs mut" style="text-align:center;margin:4px 0 0">Rust voor ${esc(e.n)}</p><div class="nextc">${thumb(ne)}<div><small class="mut">Hierna</small><div style="font-weight:700">${esc(ne.n)}</div><small class="mut">${dd.circuit?`Ronde ${n.si+1} van ${dd.circuit.rounds}`:`Set ${n.si+1} van ${nx.sets}`} · ${esc(nx.reps)}</small></div></div></div>`;
+    h+=`<div class="tring">${ringSvg(1,'var(--food)')}<div class="tt"><span>Rust</span><b id="pltime">${fmtT(PL.left)}</b></div></div><div class="pl-btns"><button class="big" data-a="plplus">+15 s</button><button class="big pri" data-a="plskiprest">Ga door</button></div><div class="chips" style="justify-content:center;flex-wrap:wrap;margin:10px 0 0">${[15,30,60,90,120].map(v=>`<button class="chip ${+x.rest===v?'on':''}" data-a="plrestset" data-v="${v}">${fmtRest(v)}</button>`).join('')}</div><p class="xs mut" style="text-align:center;margin:4px 0 0">Rust voor ${esc(e.n)}</p>${plKcalLine()}<div class="nextc">${thumb(ne)}<div><small class="mut">Hierna</small><div style="font-weight:700">${esc(ne.n)}</div><small class="mut">${dd.circuit?`Ronde ${n.si+1} van ${dd.circuit.rounds}`:`Set ${n.si+1} van ${nx.sets}`} · ${esc(nx.reps)}</small></div></div>${plAutoChip()}</div>`;
   }else{
-    h+=`<div class="pl-fig${hasVid(e)?' vdemo':''}">${hasVid(e)?vidTag(e):figSVG(e.id,{anim:1})}</div><h2 class="pl-name">${esc(e.n)}</h2><p class="mut" style="margin:0">${dd.circuit?`Ronde ${PL.si+1} van ${dd.circuit.rounds}`:`Set ${PL.si+1} van ${x.sets}`} · ${esc(x.reps)}${x.rest?` · ${fmtRest(+x.rest)} rust`:''} <button class="ghost xs" data-a="exinfo" data-id="${e.id}" style="min-height:auto;padding:0 4px">Uitleg</button></p>`;
-    if(PL.timed){h+=`<div class="tring">${ringSvg(PL.total?PL.left/PL.total:1,'var(--acc)')}<div class="tt"><b id="pltime">${fmtT(PL.left)}</b><span>${PL.end?'bezig':'klaar om te starten'}</span></div></div><div class="pl-btns"><button class="big" data-a="plsetdone">Klaar</button><button class="big pri" data-a="pltimer">${PL.end?'Pauze':PL.left<PL.total?'Verder':'Start timer'}</button></div>`}
+    h+=`<div class="pl-fig${hasVid(e)?' vdemo':''}">${hasVid(e)?vidTag(e):figSVG(e.id,{anim:1})}</div><h2 class="pl-name">${esc(e.n)}</h2><p class="mut" style="margin:0">${dd.circuit?`Ronde ${PL.si+1} van ${dd.circuit.rounds}`:`Set ${PL.si+1} van ${x.sets}`} · ${esc(x.reps)}${x.rest?` · ${fmtRest(+x.rest)} rust`:''} <button class="ghost xs" data-a="exinfo" data-id="${e.id}" style="min-height:auto;padding:0 4px">Uitleg</button></p>${plKcalLine()}`;
+    if(PL.timed){h+=`<div class="tring">${ringSvg(PL.total?PL.left/PL.total:1,'var(--acc)')}<div class="tt"><b id="pltime">${fmtT(PL.left)}</b><span>${PL.end?'bezig':'klaar om te starten'}</span></div></div><div class="pl-btns"><button class="big" data-a="plsetdone">Klaar</button><button class="big pri" data-a="pltimer">${PL.end?'Pauze':PL.left<PL.total?'Verder':'Start timer'}</button></div>${plAutoChip()}`}
     else{h+=`<button class="cnt" data-a="plrep" aria-label="Tel herhaling">${PL.reps}<small>tik per herhaling</small></button>${e.g!=='cardio'&&e.eq!=='geen'||e.eqs.some(q=>q!=='geen')?`<div class="row" style="justify-content:center;margin:6px 0"><label class="sm mut" for="plkg">Gewicht</label><input id="plkg" class="kg" inputmode="decimal" placeholder="kg" value="${esc((wk.kg||{})[PL.ei]||'')}"></div>`:''}<button class="pri full big" data-a="plsetdone" style="margin-top:8px">Set klaar ✓</button>`}
     h+=`</div>`;
   }
@@ -1629,6 +1647,9 @@ const A={
   pltimer:()=>{if(PL.end){PL.left=(PL.end-Date.now())/1000;PL.end=0}else{PL.end=Date.now()+PL.left*1000}plRender()},
   plplus:()=>{PL.end+=15000;PL.total+=15},
   plskiprest:()=>{PL.end=0;plAdvance()},
+  plgo:()=>{PL.end=0;plWork()},
+  plauto:()=>{S.profile.autoRun=!AUTO();save('main');if(AUTO()&&PL.phase==='work'&&PL.timed&&!PL.end&&PL.left>0){PL.end=Date.now()+PL.left*1000;beep(1)}plRender()},
+  autorun:b=>{S.profile.autoRun=b.dataset.v==='1';save('main');render()},
   plskip:()=>{PL.end=0;const w=plW();if(PL.ei+1<w.dd.ex.length){PL.ei++;PL.si=0;plWork()}else plDone()},
   fxnew:()=>{FX={n:'',m:1,it:[],days:[]};fixedSheet()},
   fxedit:b=>{FX=clone(S.fixed.find(f=>f.id===b.dataset.id));fixedSheet()},

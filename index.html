@@ -6,47 +6,52 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Fit & Food">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Fit &amp; Food</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,700..900&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a shipped coaching app, direct and encouraging, like a good trainer.
-   IDEA: the gym logbook + the kitchen scale — every set ticked, every gram counted.
-   PICTURE: today's calorie ring and today's workout card are the first screen.
-   COLOUR and TYPE: white or near-black ground, ink, one hot orange for training, one green for food; Archivo throughout.
-   LAYOUT: single phone column, bottom tab bar, sheets that slide up for detail. */
+/* STARTNUMMER · SCOREBORD
+   IDEA: the day as a scoreboard: eating (the orange race bib) and training (ink) side by side, then the day as a timeline.
+   COLOUR: pure white / true black ground, ink for training and actions, bib orange for food only.
+   Macros from the kitchen: tomato (protein), oat (carbs), olive (fat). Over target = calm stone, never alarm.
+   TYPE: Big Shoulders (condensed, bib numerals) for headings and numbers; Schibsted Grotesk for text.
+   SHAPE: flat surfaces, square-ish containers (6px), pill-shaped buttons, no shadows or blur. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e1013);--card:light-dark(#f3f4f6,#1a1d22);--card2:light-dark(#e9ebef,#23272d);
---ink:light-dark(#121418,#f2f3f5);--mut:light-dark(#5b616c,#9ca3ae);--line:light-dark(#e2e4e8,#2b2f36);
---acc:light-dark(#121418,#ff5a2c);--accd:light-dark(#e0461b,#ff7a52);--food:light-dark(#ff5a2c,#f2f3f5);--onfood:light-dark(#ffffff,#121418);
---p:#3b6cf6;--c:#f0a412;--f:#a35bd6;--warn:light-dark(#b54708,#f5a524)}
+--bg:light-dark(#ffffff,#000000);--card:light-dark(#f2f1ee,#141312);--card2:light-dark(#e6e4e0,#262421);
+--ink:light-dark(#000000,#f7f5f2);--mut:light-dark(#55524d,#b5b1aa);--line:light-dark(#dcdad5,#2c2a27);
+--acc:var(--ink);--onacc:var(--bg);--accd:var(--ink);
+--food:light-dark(#ff5f00,#ff6a12);--onfood:#000000;--foodtx:light-dark(#b84300,#ff8a3d);
+--p:light-dark(#c62e24,#f2574b);--c:light-dark(#946a06,#f0c75e);--f:light-dark(#5f6f22,#a7b65a);--wat:#3b9eff;--warn:light-dark(#6e6962,#8f8a82);
+--fd:'Big Shoulders','Arial Narrow',system-ui,sans-serif;--r:6px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Schibsted Grotesk',system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.top b{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.top b{font-family:var(--fd);font-size:28px;font-weight:900;line-height:1}
 .sync{font-size:13px;color:var(--mut)}
-h1{font-size:32px;line-height:1.05;margin:18px 0 4px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:20px;margin:26px 0 10px;font-weight:700}
+h1{font-family:var(--fd);font-size:40px;line-height:.95;margin:18px 0 6px;font-weight:900;text-wrap:balance}
+h2{font-family:var(--fd);font-size:26px;line-height:1;margin:26px 0 10px;font-weight:800}
 h3{font-size:17px;margin:0 0 4px;font-weight:700}
 p{margin:0 0 10px}
 .mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}
-.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
 .row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.wrapr{flex-wrap:wrap}
 .grow{flex:1}
-button,.btn{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:44px;padding:10px 16px;background:var(--card2);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:999px;min-height:44px;padding:10px 16px;background:var(--card2);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accd);outline-offset:2px}
-.pri{background:var(--acc);color:#fff}.grn{background:var(--food);color:var(--onfood)}
+.pri{background:var(--acc);color:var(--onacc)}.grn{background:var(--food);color:var(--onfood)}
 .ghost{background:transparent;padding:10px 8px;color:var(--accd)}
 .full{width:100%}
 .ico{width:20px;height:20px;flex:none}
-input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:9px 12px;width:100%}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:var(--r);min-height:44px;padding:9px 12px;width:100%}
 textarea{min-height:110px}
 label.f{display:block;margin:10px 0}label.f>span{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -55,38 +60,38 @@ label.f{display:block;margin:10px 0}label.f>span{display:block;font-size:14px;co
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:38px;padding:7px 14px;border-radius:999px;background:var(--card);font-size:15px;font-weight:600}
 .chip.on{background:var(--ink);color:var(--bg)}
-.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;margin:14px 0}
-.seg button{flex:1;background:transparent;min-height:40px;border-radius:10px}
-.seg button.on{background:var(--bg);box-shadow:0 1px 3px rgb(0 0 0/.12)}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;margin:14px 0}
+.seg button{flex:1;background:transparent;min-height:40px;border-radius:999px;color:var(--mut)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 4px}
-.tabs button{flex-direction:column;gap:2px;background:transparent;font-size:12px;font-weight:600;color:var(--mut);min-height:62px;padding:6px 0;border-radius:0}
+.tabs button{position:relative;flex-direction:column;gap:2px;background:transparent;font-size:12px;font-weight:500;color:var(--mut);min-height:62px;padding:6px 0;border-radius:0}
 .tabs button svg{width:24px;height:24px}
-.tabs button.on{color:var(--acc)}.tabs button.on.fd{color:var(--food)}
+.tabs button.on,.tabs button.on.fd{color:var(--ink);font-weight:700}.tabs button.on::before{content:'';position:absolute;top:-1px;left:50%;width:28px;height:3px;margin-left:-14px;background:var(--ink)}
 /* hero */
 .hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
 .ringw{position:relative;width:150px;height:150px}
-.ring{width:150px;height:150px}.rbg{fill:none;stroke:var(--card2);stroke-width:14}.rfg{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dasharray .6s}
+.ring{width:150px;height:150px}.rbg{fill:none;stroke:var(--card2);stroke-width:15}.rfg{fill:none;stroke-width:15;transition:stroke-dasharray .6s}
 .ringt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ringt b{font-size:30px;font-weight:800;line-height:1}.ringt span{font-size:13px;color:var(--mut)}
+.ringt b{font-family:var(--fd);font-size:40px;font-weight:900;line-height:.95}.ringt span{font-size:13px;color:var(--mut)}
 .mac{margin:6px 0}.mac .row{font-size:14px}.mac b{font-weight:700}
-.bar{height:8px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:4px}
-.bar i{display:block;height:100%;border-radius:9px}
+.bar{height:8px;background:var(--card2);border-radius:2px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:0}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 /* workout */
-.wk{border-radius:18px;padding:16px;margin:12px 0;background:var(--acc);color:#fff}
-.wk .mut{color:rgb(255 255 255/.85)}
-.wk h3{font-size:22px}
-.exr{background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0}
+.wk{border-radius:var(--r);padding:16px;margin:12px 0;background:var(--ink);color:var(--bg)}
+.wk .mut{color:color-mix(in srgb,var(--bg) 78%,var(--ink))}.wk .ghost{color:var(--bg)!important}.wk .bar{background:color-mix(in srgb,var(--bg) 30%,var(--ink))!important}.wk .bar i{background:var(--bg)!important}
+.wk h3{font-family:var(--fd);font-size:34px;font-weight:900;line-height:.95;margin:4px 0 8px}
+.exr{background:transparent;border-top:1px solid var(--line);border-radius:0;padding:12px 2px;margin:0}
 .exr .nm{font-weight:700;background:none;padding:0;min-height:auto;text-align:left;justify-content:flex-start;color:var(--ink)}
 .sets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
-.dot{width:44px;height:44px;border-radius:50%;padding:0;background:var(--bg);border:2px solid var(--line);font-size:15px}
-.dot.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.kg{width:92px;min-height:44px}
+.dot{width:48px;height:48px;border-radius:4px;padding:0;background:var(--bg);border:2px solid var(--line);font-family:var(--fd);font-size:20px;font-weight:900;color:var(--mut);flex-direction:column;gap:0;line-height:1}.dot small{font-family:'Schibsted Grotesk',sans-serif;font-size:10px;font-weight:600;opacity:.8}
+.dot.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.kg{width:92px;min-height:48px;margin-left:auto;font-weight:700}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--card2);color:var(--mut);white-space:nowrap}
 .badge.w{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
-.badge.ok{background:color-mix(in srgb,var(--food) 18%,transparent);color:var(--food)}
-.gl{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--card2);color:var(--accd)}
+.badge.ok{background:var(--food);color:var(--onfood)}
+.gl{width:38px;height:38px;flex:none;border-radius:5px;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
 .gl svg{width:22px;height:22px}
 .li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);background:none;border-radius:0;width:100%;text-align:left;min-height:56px;font-weight:500}
 .li:last-child{border-bottom:0}
@@ -95,11 +100,11 @@ label.f{display:block;margin:10px 0}label.f>span{display:block;font-size:14px;co
 .meal .li{padding:9px 0}
 /* sheet */
 .sheetbg{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:20}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:92vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto;animation:up .25s ease-out}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:92vh;overflow:auto;background:var(--bg);border-radius:14px 14px 0 0;border-top:1px solid var(--line);padding:8px 16px calc(20px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto;animation:up .25s ease-out}
 .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 10px}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 @media(prefers-reduced-motion:reduce){.sheet{animation:none}.rfg{transition:none}}
-.demo{border-radius:18px;overflow:hidden;background:linear-gradient(var(--card),var(--card2));margin:12px 0;padding:6px 6px 0}
+.demo{border-radius:var(--r);overflow:hidden;background:var(--card);margin:12px 0;padding:6px 6px 0}
 .demo svg{display:block;width:100%;height:auto}
 .fth{display:inline-block;background:var(--card2);overflow:hidden}.fth svg{width:100%;height:100%;display:block}
 .strip .fth{width:40px;height:40px;border-radius:9px}
@@ -107,91 +112,91 @@ label.f{display:block;margin:10px 0}label.f>span{display:block;font-size:14px;co
 .demo img.b{animation:flip 2.4s steps(1) infinite}
 @keyframes flip{0%{opacity:0}50%{opacity:1}}
 .demo .lbl{position:absolute;left:10px;bottom:10px;background:rgb(0 0 0/.6);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px}
-.th{width:44px;height:44px;flex:none;border-radius:11px;object-fit:cover;background:var(--card2)}
+.th{width:44px;height:44px;flex:none;border-radius:5px;object-fit:cover;background:var(--card2)}
 
 .shd{position:sticky;top:-8px;z-index:3;background:var(--bg);margin:-8px -16px 4px;padding:8px 16px 2px;display:flex;justify-content:center}
 .shd .x{position:absolute;right:10px;top:8px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:18px}
 .bm{width:100%;max-width:340px;height:auto;display:block;margin:4px auto 0}
-.bm .sil{fill:var(--line)}.bm .m0{fill:color-mix(in srgb,var(--ink) 9%,var(--card))}.bm .m1{fill:color-mix(in srgb,var(--acc) 45%,var(--card))}.bm .m2{fill:var(--acc)}
+.bm .sil{fill:var(--line)}.bm .m0{fill:color-mix(in srgb,var(--ink) 9%,var(--card))}.bm .m1{fill:color-mix(in srgb,var(--food) 45%,var(--card))}.bm .m2{fill:var(--food)}
 .bm .j1{fill:#f0a412}.bm .j2{fill:#e5484d}.bm .jr{fill:none;stroke:#e5484d;stroke-width:2}.bm .jo{stroke:var(--bg);stroke-width:1.5}
 .bm text{fill:var(--mut);font-size:9px;font-weight:600}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);justify-content:center;margin:6px 0 2px}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .mc{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;margin:4px 4px 0 0;white-space:nowrap}
-.mc.p{background:var(--acc);color:#fff}.mc.s{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--accd)}
+.mc.p{background:var(--food);color:var(--onfood)}.mc.s{background:color-mix(in srgb,var(--food) 16%,transparent);color:var(--foodtx)}
 .jc{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;margin:4px 4px 0 0;white-space:nowrap}
-.jc.l1{background:color-mix(in srgb,#f0a412 20%,transparent);color:light-dark(#9a6200,#f5b544)}.jc.l2{background:color-mix(in srgb,#e5484d 18%,transparent);color:light-dark(#b42318,#ff7a7e)}.jc.l0{background:color-mix(in srgb,var(--food) 16%,transparent);color:var(--food)}
+.jc.l1{background:color-mix(in srgb,#f0a412 20%,transparent);color:light-dark(#9a6200,#f5b544)}.jc.l2{background:color-mix(in srgb,#e5484d 18%,transparent);color:light-dark(#b42318,#ff7a7e)}.jc.l0{background:color-mix(in srgb,var(--food) 16%,transparent);color:var(--foodtx)}
 .jc.hurt{outline:2px solid #e5484d}
-.th.lg{width:68px;height:68px;border-radius:14px}
-.exe{background:var(--bg);border-radius:16px;padding:12px;margin:10px 0;border:1px solid var(--line)}
+.th.lg{width:68px;height:68px;border-radius:var(--r)}
+.exe{background:var(--bg);border-radius:var(--r);padding:12px;margin:10px 0;border:1px solid var(--line)}
 .exe .nm{font-weight:700;background:none;padding:0;min-height:auto;text-align:left;justify-content:flex-start;color:var(--ink);font-size:17px}
 .tagl{font-size:12px;color:var(--mut);margin-right:2px;font-weight:600}
 .exe.warn{border-color:#e5484d}
 .ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:end;margin-top:10px}
 .ctl label{font-size:12px;color:var(--mut)}.ctl input,.ctl select{min-height:40px;padding:6px 8px}
-.progb{background:var(--card);border-radius:16px;padding:12px 14px;margin:10px 0}.progb.sm{padding:10px 12px;margin:8px 0 4px;background:var(--card2)}.progb .badge{background:var(--acc);color:#fff}.pbar{display:flex;gap:4px;margin-top:8px}.pbar i{height:6px;border-radius:3px;background:var(--line)}.pbar i.d{background:var(--accd)}.pbar i.c{background:var(--acc)}
+.progb{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:10px 0}.progb.sm{padding:10px 12px;margin:8px 0 4px;background:var(--card2)}.progb .badge{background:var(--food);color:var(--onfood)}.pbar{display:flex;gap:4px;margin-top:8px}.pbar i{height:6px;border-radius:3px;background:var(--line)}.pbar i.d{background:var(--ink)}.pbar i.c{background:var(--food)}
 .qtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:12px}
-.qt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:18px;background:color-mix(in srgb,var(--qc) 14%,var(--card2));min-height:92px;text-align:center}
-.qt .qi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--qc);color:#fff;margin-bottom:4px}.qt .qi .ico{width:22px;height:22px}
+.qt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);min-height:92px;text-align:center}
+.qt .qi{width:40px;height:40px;border-radius:5px;display:grid;place-items:center;background:var(--ink);color:var(--bg);margin-bottom:4px}.qt .qi .ico{width:22px;height:22px}
 .qt b{font-size:14px}.qt small{font-size:11px;color:var(--mut)}
-.mpwait{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3;margin:10px 0}.mpwait img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.mpwait{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:4/3;margin:10px 0}.mpwait img{width:100%;height:100%;object-fit:cover;opacity:.85}
 .scanline{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 18px #fff;animation:scan 1.6s ease-in-out infinite alternate}
 @keyframes scan{from{top:6%}to{top:92%}}
 .mphead{display:flex;gap:12px;align-items:center}.mphead img{width:64px;height:64px;border-radius:14px;object-fit:cover}
-.mptot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:6px;background:var(--card2);border-radius:16px;padding:12px;margin:12px 0 6px;text-align:center}.mptot small{display:block;color:var(--mut);font-size:11px}
+.mptot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:6px;background:var(--card2);border-radius:var(--r);padding:12px;margin:12px 0 6px;text-align:center}.mptot small{display:block;color:var(--mut);font-size:11px}
 .mpi{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.mpi .t{flex:1;min-width:0}.mpi .t b{display:block;font-size:15px}.mpi .t small{color:var(--mut);font-size:12px}
-.mpi.off{opacity:.45}.mpx{width:34px;min-height:34px;padding:0;color:var(--food);font-weight:800}
+.mpi.off{opacity:.45}.mpx{width:34px;min-height:34px;padding:0;color:var(--foodtx);font-weight:800}
 .mpg{display:flex;align-items:center;gap:2px}.mpg button{width:32px;min-height:36px;padding:0;border-radius:10px}.mpg input{width:52px;min-height:36px;text-align:center;padding:4px;font-weight:700}
-.li.sel{background:color-mix(in srgb,var(--food) 12%,transparent);border-radius:14px}
-.selc{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--food);display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff}.li.sel .selc{background:var(--food)}
-.selbar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:7;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-width:560px;margin:0 auto}
+.li.sel{background:color-mix(in srgb,var(--food) 14%,transparent);border-radius:var(--r)}
+.selc{flex:none;width:24px;height:24px;border-radius:4px;border:2px solid var(--food);display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--onfood)}.li.sel .selc{background:var(--food)}
+.selbar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:7;background:var(--card);border:1px solid var(--ink);border-radius:var(--r);padding:12px;max-width:560px;margin:0 auto}
 .selbar button[disabled]{opacity:.4}
 .mvgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.mvgrid .big{min-height:64px}
 .mvchips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mvchips .chip{justify-content:center;padding:8px 2px;font-size:13px}
 .pinadd{flex:none;min-height:44px;padding:0 12px;border-radius:12px;font-weight:700;font-size:14px;white-space:nowrap}
 .rpc{margin-top:8px}.rpc .seg{margin:0 0 8px}.rpc .seg button{min-height:34px;font-size:14px}
 .rpi{display:flex;align-items:center;gap:8px}.rpi input{width:76px;min-height:44px;text-align:center;font-size:17px;font-weight:700;padding:6px}.rpi select{min-height:44px;width:auto;padding:6px 10px}.rpi span{color:var(--mut);font-size:14px}
-.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;height:40px;background:var(--bg)}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;height:40px;background:var(--bg)}
 .step button{min-height:38px;width:38px;padding:0;border-radius:0;background:var(--card2);font-size:18px}.step b{width:30px;text-align:center}
 .strip{display:flex;gap:4px;margin-top:6px;overflow:hidden}.strip img{width:38px;height:38px;flex:none;border-radius:9px;object-fit:cover;background:var(--card2)}
-.dsum{background:var(--bg);border-radius:16px;padding:10px 12px;margin:12px 0}
+.dsum{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin:12px 0}
 .jl{display:grid;grid-template-columns:118px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
 .jl .bar{height:10px;margin:0}
 .wkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.wd{flex-direction:column;gap:0;padding:8px 0;min-height:60px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
-.wd b{font-size:16px}.wd small{font-size:11px;color:var(--mut);font-weight:600}
-.wd.thuis{background:var(--food);border-color:var(--food);color:var(--onfood)}.wd.thuis small{color:rgb(255 255 255/.9)}
-.wd.gym{background:var(--acc);border-color:var(--acc);color:#fff}.wd.gym small{color:rgb(255 255 255/.9)}
-.locb{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;background:var(--acc)}.locb.thuis{background:var(--food)}
+.wd{flex-direction:column;gap:0;padding:8px 0;min-height:60px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line)}
+.wd b{font-family:var(--fd);font-size:20px;font-weight:900}.wd small{font-size:11px;color:var(--mut);font-weight:600}
+.wd.thuis{background:var(--food);border-color:var(--foodtx);color:var(--onfood)}.wd.thuis small{color:rgb(0 0 0/.72)}
+.wd.gym{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.wd.gym small{color:inherit;opacity:.8}
+.locb{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:var(--onacc);background:var(--acc)}.locb.thuis{background:var(--food);color:var(--onfood)}
 .exl{display:flex;align-items:center;gap:12px;width:100%;padding:8px 0;background:none;border-radius:0;text-align:left;min-height:64px;font-weight:500}
 .exl .th{width:52px;height:52px}.exl .t{flex:1}.exl .t b{display:block;font-weight:700}.exl .t small{color:var(--mut);font-size:13px}
-.exw{border-top:1px solid var(--line)}.exw.open{background:var(--bg);border-radius:14px;border-top:0;padding:0 10px 10px;margin:6px -6px}
+.exw{border-top:1px solid var(--line)}.exw.open{background:var(--bg);border-radius:var(--r);border-top:0;padding:0 10px 10px;margin:6px -6px}
 .rdot{width:9px;height:9px;border-radius:50%;background:#e5484d;flex:none}
 details.more{margin:10px 0 4px}details.more summary{cursor:pointer;font-weight:600;color:var(--accd);font-size:15px;min-height:36px;display:flex;align-items:center}
-.note{font-size:14px;font-weight:600;margin:10px 0 0}.note.bad{color:#e5484d}.note.ok{color:var(--food)}
+.note{font-size:14px;font-weight:600;margin:10px 0 0}.note.bad{color:light-dark(#b42318,#ff7a7e)}.note.ok{color:var(--foodtx)}
 .acts{display:grid;grid-template-columns:44px 44px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;margin-top:8px}.acts button{min-height:42px;padding:6px}
 .card .seg{background:var(--card2)}
-.startb{width:100%;margin-top:12px;background:#fff;color:var(--acc);font-size:17px;min-height:50px;border-radius:14px}
+.startb{width:100%;margin-top:12px;background:var(--food);color:var(--onfood);font-size:17px;font-weight:700;min-height:50px;border-radius:999px}
 .sheetbg{z-index:45!important}.sheet{z-index:46!important}.toast{z-index:60!important}
 .player{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
 .player .in{max-width:520px;margin:0 auto}
 .pl-top{display:flex;align-items:center;gap:10px}.pl-top .bar{height:6px}
-.pl-fig{background:linear-gradient(var(--card),var(--card2));border-radius:22px;margin:12px 0 6px;padding:8px 8px 0}.pl-fig svg{display:block;width:100%;height:auto;max-height:38vh}
-.pl-name{font-size:26px;margin:10px 0 2px;line-height:1.1}
-.cnt{display:block;margin:14px auto 6px;width:150px;height:150px;border-radius:50%;background:var(--card);border:6px solid var(--acc);font-size:56px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-.cnt small{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.pl-fig{background:var(--card);border-radius:var(--r);margin:12px 0 6px;padding:8px 8px 0}.pl-fig svg{display:block;width:100%;height:auto;max-height:38vh}
+.pl-name{font-family:var(--fd);font-size:38px;font-weight:900;margin:10px 0 2px;line-height:.95}
+.cnt{display:block;margin:14px auto 6px;width:150px;height:150px;border-radius:50%;background:var(--card);border:6px solid var(--food);font-family:var(--fd);font-size:64px;font-weight:900;line-height:.9;color:var(--ink);font-variant-numeric:tabular-nums}
+.cnt small{display:block;font-family:'Schibsted Grotesk',sans-serif;font-size:12px;font-weight:600;color:var(--mut);line-height:1.2;margin-top:4px}
 .tring{position:relative;width:190px;height:190px;margin:12px auto 6px}.tring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.tring .tt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.tring b{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.tring span{font-size:14px;color:var(--mut);font-weight:600}
+.tring .tt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.tring b{font-family:var(--fd);font-size:60px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}.tring span{font-size:14px;color:var(--mut);font-weight:600}
 .pl-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.big{min-height:56px;font-size:18px;border-radius:16px}
-.nextc{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:10px 12px;margin-top:16px}.nextc .fth{width:64px;height:52px;border-radius:12px}
+.big{min-height:56px;font-size:18px;border-radius:999px}
+.nextc{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-top:16px}.nextc .fth{width:64px;height:52px;border-radius:12px}
 :root{--fib:light-dark(#f1efea,#2a2d33)}
 .fi{flex:none;display:inline-block;vertical-align:middle}
 .istack{display:inline-flex;flex:none}.istack .fi{border-radius:50%;box-shadow:0 0 0 2px var(--card)}.istack .fi+.fi{margin-left:-12px}
 .mpc{padding:14px}.mpc h3{font-size:17px}.mbar{display:flex;height:6px;border-radius:6px;overflow:hidden;margin:12px 0 8px;background:var(--card2)}
 .mpi{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.mpi:first-child{border-top:0}
 .fxr{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.fxr input{width:72px;min-height:40px;padding:6px 8px;text-align:right}.fxr button{min-height:40px;width:40px;padding:0}
-.fxq{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.fxchip{flex:none;flex-direction:column;align-items:flex-start;gap:6px;background:color-mix(in srgb,var(--food) 10%,var(--card));border-radius:14px;padding:10px 12px;min-width:140px;font-size:14px}
+.fxq{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.fxchip{flex:none;flex-direction:column;align-items:flex-start;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;min-width:140px;font-size:14px}
 .li .fi{margin-right:2px}
 .vth{background:#fff}.vth img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}.vth img:not([src]){visibility:hidden}
 .f3d-box{position:relative;width:100%;aspect-ratio:4/3;background:#fff;border-radius:14px;overflow:hidden}.f3d-box canvas{position:absolute;inset:0}.f3d-hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:#6b7078;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:999px;pointer-events:none;z-index:1}
@@ -200,7 +205,7 @@ details.more{margin:10px 0 4px}details.more summary{cursor:pointer;font-weight:6
 .pl-fig.vdemo .exv{max-height:42vh;object-fit:contain}
 .vb{color:var(--accd);font-weight:600}
 .steps{padding-left:22px;margin:8px 0}.steps li{margin:6px 0}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;font-weight:600;font-size:15px;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;z-index:30;font-weight:600;font-size:15px;max-width:90vw}
 .fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .axt{fill:var(--mut);font-size:12px}
 .wbar{display:grid;grid-template-columns:34px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
@@ -208,12 +213,28 @@ details.more{margin:10px 0 4px}details.more summary{cursor:pointer;font-weight:6
 .empty{text-align:center;padding:26px 10px;color:var(--mut)}
 .water{display:flex;gap:6px;flex-wrap:wrap}
 .drops{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
-.water button{width:36px;height:44px;min-height:44px;padding:0;border-radius:8px;background:var(--card2)}
-.water button.on{background:var(--p)}
+.water button{width:36px;height:44px;min-height:44px;padding:0;border-radius:4px;background:var(--card2)}
+.water button.on{background:var(--wat)}
 .ed{display:grid;grid-template-columns:minmax(0,1fr) 64px 84px;gap:6px;align-items:center}
 .ed input{min-height:40px;padding:6px 8px}
 .tool{display:flex;gap:4px}.tool button{min-height:40px;padding:6px 10px}
-@media(max-width:400px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.hero .mac{width:100%;text-align:left}h1{font-size:28px}}
+@media(max-width:400px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.hero .mac{width:100%;text-align:left}h1{font-size:34px}}
+/* Scorebord: eten (rugnummer) en trainen (inkt) naast elkaar */
+.n{font-family:var(--fd);font-weight:900;font-variant-numeric:tabular-nums;line-height:.95}
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.sc{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;gap:0;min-height:168px;padding:12px;border-radius:var(--r);font-weight:500}
+.sc.eat{background:var(--food);color:var(--onfood)}.sc.tr{background:var(--ink);color:var(--bg)}
+.sc .lab{font-weight:700;font-size:15px}.sc .sub{font-size:12px;opacity:.78}
+.sc .big2{font-family:var(--fd);font-weight:900;font-size:52px;line-height:.9;margin-top:auto;font-variant-numeric:tabular-nums}
+.sc .meter{height:6px;border-radius:2px;margin-top:8px;overflow:hidden;background:color-mix(in srgb,currentColor 22%,transparent)}.sc .meter i{display:block;height:100%;background:currentColor}
+.macl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:4px 0 2px}.macl span{display:flex;align-items:center;gap:5px}.macl i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.macl b{font-family:var(--fd);font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.tl{margin:4px 0 8px}.tl .r{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:52px;padding:8px 0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:600}
+.tl .r:last-child{border-bottom:1px solid var(--line)}
+.tl .ic{width:24px;height:24px;border-radius:4px;display:grid;place-items:center}.tl .ic svg{width:15px;height:15px}
+.tl .ic.e{background:var(--food);color:var(--onfood)}.tl .ic.t{background:var(--ink);color:var(--bg)}.tl .ic.o{border:1.5px dashed var(--mut);color:var(--mut)}
+.tl .r.todo{color:var(--mut)}.tl small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.tl .v{font-family:var(--fd);font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
 </style>
 <script type="importmap">{"imports":{"three":"./3d/three.module.js"}}</script>
 <script type="module">import('./3d/viewer.js').then(F=>{window.FIG3D=F;dispatchEvent(new Event('fig3d'))}).catch(()=>{window.FIG3D_FAIL=1;dispatchEvent(new Event('fig3d'))});</script>
@@ -800,8 +821,8 @@ let confirmFn=null;
 const ask=(t,fn,btn='Verwijderen')=>{confirmFn=fn;sheet(`<h3>${esc(t)}</h3><div class="g2" style="margin-top:16px"><button data-a="close">Annuleren</button><button class="pri" data-a="confirm">${esc(btn)}</button></div>`)};
 const macroBar=(lbl,v,t,col)=>`<div class="mac"><div class="row sp"><span>${lbl}</span><span class="num"><b>${R(v)}</b> / ${t} g</span></div><div class="bar"><i style="width:${Math.min(100,t?v/t*100:0)}%;background:${col}"></i></div></div>`;
 function ring(v,max,col,label){
-  const pct=Math.min(1,max?v/max:0),C=2*Math.PI*60;
-  return `<div class="ringw"><svg viewBox="0 0 150 150" class="ring" aria-hidden="true"><circle cx="75" cy="75" r="60" class="rbg"/><circle cx="75" cy="75" r="60" class="rfg" style="stroke:${col};${pct?"":"opacity:0"}" stroke-dasharray="${(C*pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 75 75)"/></svg><div class="ringt"><b class="num">${R(Math.abs(max-v))}</b><span>${label}</span></div></div>`;
+  const pct=Math.min(1,max?v/max:0),A='M23.04 105 A60 60 0 1 1 126.96 105';
+  return `<div class="ringw"><svg viewBox="0 0 150 150" class="ring" aria-hidden="true"><path d="${A}" class="rbg" pathLength="100"/><path d="${A}" class="rfg" pathLength="100" style="stroke:${col};${pct?"":"opacity:0"}" stroke-dasharray="${(pct*100).toFixed(1)} 100"/></svg><div class="ringt"><b class="num">${R(Math.abs(max-v))}</b><span>${label}</span></div></div>`;
 }
 const kcalLabel=(v,t)=>v>t?'kcal te veel':'kcal over';
 
@@ -812,7 +833,19 @@ function vToday(){
   const hr=new Date().getHours(),gr=hr<12?'Goedemorgen':hr<18?'Goedemiddag':'Goedenavond';
   let h=`<h1>${gr}${p.name?', '+esc(p.name):''}</h1><p class="mut">${fdate(today())}</p>`;
   if(!p.set)h+=`<div class="card"><h3>Begin met je profiel</h3><p class="mut sm">Vul je lichaam, leeftijd, doel en eventuele blessures in. Dan maakt de app je trainingsschema, calorie-doel en voedingsschema.</p><button class="pri full" data-a="tab" data-t="profiel">Profiel instellen</button></div>`;
-  h+=`<div class="card"><div class="hero">${ring(tot.k,t.kcal,tot.k>t.kcal?'var(--warn)':'var(--food)',kcalLabel(tot.k,t.kcal))}<div><div class="row sp sm"><span class="mut">Gegeten</span><b class="num">${R(tot.k)} / ${t.kcal} kcal</b></div>${macroBar('Eiwit',tot.p,t.p,'var(--p)')}${macroBar('Koolhydraten',tot.c,t.c,'var(--c)')}${macroBar('Vet',tot.f,t.f,'var(--f)')}</div></div>${t.bonus?`<p class="xs" style="margin:10px 0 0"><span class="badge ok">Sportdag +${t.bonus} kcal</span> ${t.db.parts.map(([n,k])=>`${esc(n)} ≈ ${k}`).join(' · ')}${t.db.f<1?` · ${Math.round(t.db.f*100)}% telt mee`:''}</p>`:''}${quickTiles(hr<10?0:hr<14?1:hr<20?2:3)}<div class="g2" style="margin-top:8px"><button class="grn" data-a="addfood" data-m="${hr<10?0:hr<14?1:hr<20?2:3}">+ Eten toevoegen</button><button data-a="tab" data-t="voeding">Dagboek</button></div></div>`;
+  const mNow=hr<10?0:hr<14?1:hr<20?2:3,over=tot.k>t.kcal;
+  const tw=todaysWorkout(today());let twDone=0,twTot=0,twWk=null;
+  if(tw&&tw.idx>=0){const dd=peekDay(today());twWk=dd.wk&&dd.wk.plan===tw.plan.id&&dd.wk.pi===tw.idx?dd.wk:{sets:{}};twTot=tw.dd.ex.reduce((a,e)=>a+(+e.sets||0),0);twDone=Object.values(twWk.sets||{}).reduce((a,x)=>a+x.filter(Boolean).length,0)}
+  const trSub=!tw?'Nog geen schema':tw.idx<0?'Rustdag':esc(tw.dd.name),trBig=!tw?'—':tw.idx<0?'Rust':`${twDone}/${twTot}`,trUnit=!tw?'maak een schema':tw.idx<0?'herstel is ook training':twWk&&twWk.done?'afgerond':'sets gedaan';
+  h+=`<div class="score"><button class="sc eat" data-a="tab" data-t="voeding"><span class="lab">Eten</span><span class="sub">${over?'boven je doel':'nog '+R(t.kcal-tot.k)+' kcal'}</span><span class="big2">${R(tot.k)}</span><span class="sub">van ${t.kcal} kcal</span><span class="meter"><i style="width:${Math.min(100,t.kcal?tot.k/t.kcal*100:0)}%"></i></span></button><button class="sc tr" data-a="tab" data-t="training"><span class="lab">Trainen</span><span class="sub">${trSub}</span><span class="big2">${trBig}</span><span class="sub">${trUnit}</span><span class="meter"><i style="width:${twTot?twDone/twTot*100:0}%"></i></span></button></div>`;
+  h+=`<div class="macl"><span><i style="background:var(--p)"></i>Eiwit <b>${R(tot.p)}/${t.p}</b></span><span><i style="background:var(--c)"></i>Koolh. <b>${R(tot.c)}/${t.c}</b></span><span><i style="background:var(--f)"></i>Vet <b>${R(tot.f)}/${t.f}</b></span><span class="mut">gram</span></div>`;
+  if(t.bonus)h+=`<p class="xs" style="margin:8px 0 0"><span class="badge ok">Sportdag +${t.bonus} kcal</span> ${t.db.parts.map(([n,k])=>`${esc(n)} ≈ ${k}`).join(' · ')}${t.db.f<1?` · ${Math.round(t.db.f*100)}% telt mee`:''}</p>`;
+  h+=quickTiles(mNow)+`<div class="g2" style="margin-top:8px"><button class="grn" data-a="addfood" data-m="${mNow}">+ Eten toevoegen</button><button data-a="tab" data-t="voeding">Dagboek</button></div>`;
+  const IE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 6s1 4 3 4v8"/></svg>',IT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>',IP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>';
+  const mealRow=m=>{const it=d.food.filter(e=>e.m===m),k=sumFood(it).k;return it.length?`<button class="r" data-a="tab" data-t="voeding"><span class="ic e">${IE}</span><span>${MEALS[m]}<small>${esc(it.slice(0,2).map(e=>e.n).join(', '))}${it.length>2?` +${it.length-2}`:''}</small></span><span class="v">${R(k)}</span></button>`:`<button class="r todo" data-a="addfood" data-m="${m}"><span class="ic o">${IP}</span><span>${MEALS[m]} loggen</span><span class="v">—</span></button>`};
+  const trRow=tw&&tw.idx>=0?`<button class="r" data-a="plstart" data-d="${today()}"><span class="ic t">${IT}</span><span>${esc(tw.dd.name)}<small>${twWk&&twWk.done?'afgerond':twDone?'ga verder':'start training'}</small></span><span class="v">${twDone}/${twTot}</span></button>`:'';
+  const extRows=(d.ext||[]).map(x=>`<div class="r"><span class="ic t">${IT}</span><span>${esc(x.n)}<small>${x.min} min</small></span><span class="v">${x.kcal}</span></div>`).join('');
+  h+=`<h2>Je dag</h2><div class="tl">${mealRow(0)}${mealRow(1)}${mealRow(3)}${trRow}${extRows}${mealRow(2)}</div>`;
   h+=checkinCard();
   h+=fastCard()+waterCard(today());
   h+=workoutBlock(today());
@@ -839,7 +872,7 @@ function workoutBlock(date){
   let h=`<div class="wk"><div class="row sp"><div><span class="mut sm">Training van vandaag${w.dd.loc?' · '+LOCN[w.dd.loc]:''}</span><h3>${esc(w.dd.name)}</h3></div><button class="ghost" style="color:#fff" data-a="pickday">Wissel</button></div><div class="bar" style="background:rgb(255 255 255/.3)"><i style="width:${total?done/total*100:0}%;background:#fff"></i></div><p class="sm mut" style="margin:6px 0 0">${w.dd.circuit?`Circuit: ${w.dd.circuit.rounds} rondes van ${w.dd.ex.length} oefeningen · ${done} van ${total} gedaan`:`${done} van ${total} sets gedaan · ${w.dd.ex.length} oefeningen`}${wk.done?' · afgerond':''}</p><button class="startb" data-a="plstart" data-d="${date}"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>${wk.done?'Opnieuw doen':done?'Ga verder':'Start training'}</button></div>`+progBanner(w.plan);
   w.dd.ex.forEach((x,i)=>{
     const e=EX[x.id];if(!e)return;const cf=conflicts(e);const arr=(wk.sets||{})[i]||[];
-    h+=`<div class="exr"><div class="row">${thumb(e)}<div class="grow"><button class="nm" data-a="exinfo" data-id="${e.id}">${esc(e.n)}</button><div class="xs mut">${x.sets} × ${esc(x.reps)}${x.rest?` · ${fmtRest(+x.rest)} rust`:''}</div></div><a class="btn ghost" href="${vidUrl(e)}" target="_blank" rel="noopener" aria-label="Video ${esc(e.n)}"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a></div>${cf.length?`<p class="xs" style="margin:6px 0 0"><span class="badge w">Let op: ${cf.map(c=>INJ[c]).join(', ')}</span></p>`:''}<div class="sets">${Array.from({length:+x.sets||0},(_,s)=>`<button class="dot ${arr[s]?'on':''}" data-a="set" data-d="${date}" data-i="${i}" data-s="${s}" aria-label="Set ${s+1}">${s+1}</button>`).join('')}${e.g!=='cardio'&&e.eq!=='geen'?`<input class="kg" inputmode="decimal" placeholder="kg" value="${esc((wk.kg||{})[i]||'')}" data-in="kg" data-d="${date}" data-i="${i}" aria-label="Gewicht in kg">`:''}</div>${kgHint(w,x,i,date)}</div>`;
+    h+=`<div class="exr"><div class="row">${thumb(e)}<div class="grow"><button class="nm" data-a="exinfo" data-id="${e.id}">${esc(e.n)}</button><div class="xs mut">${x.sets} × ${esc(x.reps)}${x.rest?` · ${fmtRest(+x.rest)} rust`:''}</div></div><a class="btn ghost" href="${vidUrl(e)}" target="_blank" rel="noopener" aria-label="Video ${esc(e.n)}"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a></div>${cf.length?`<p class="xs" style="margin:6px 0 0"><span class="badge w">Let op: ${cf.map(c=>INJ[c]).join(', ')}</span></p>`:''}<div class="sets">${Array.from({length:+x.sets||0},(_,s)=>`<button class="dot ${arr[s]?'on':''}" data-a="set" data-d="${date}" data-i="${i}" data-s="${s}" aria-label="Set ${s+1}">${s+1}<small>× ${esc(String(x.reps).split(/[-–]/)[0])}</small></button>`).join('')}${e.g!=='cardio'&&e.eq!=='geen'?`<input class="kg" inputmode="decimal" placeholder="kg" value="${esc((wk.kg||{})[i]||'')}" data-in="kg" data-d="${date}" data-i="${i}" aria-label="Gewicht in kg">`:''}</div>${kgHint(w,x,i,date)}</div>`;
   });
   h+=`<button class="pri full" style="margin:6px 0 10px" data-a="finish" data-d="${date}">${wk.done?'Training afgerond ✓':'Training afronden'}</button>`;
   return h;
@@ -918,11 +951,11 @@ function foodLog(){
   const t=targets(V.fdate),d=peekDay(V.fdate),tot=sumFood(d.food);
   const SEL=V.selOn?(V.sel||(V.sel=new Set())):null;
   let h=`<div class="row sp"><button data-a="fday" data-n="-1" aria-label="Vorige dag">‹</button><b>${V.fdate===today()?'Vandaag':fdate(V.fdate)}</b><button data-a="fday" data-n="1" aria-label="Volgende dag">›</button></div>`;
-  if(d.food.length)h+=`<div class="row" style="justify-content:flex-end;margin:-4px 0 6px"><button class="ghost" data-a="selmode" style="color:var(--food)">${SEL?'Klaar':'Selecteren'}</button></div>`;
+  if(d.food.length)h+=`<div class="row" style="justify-content:flex-end;margin:-4px 0 6px"><button class="ghost" data-a="selmode" style="color:var(--foodtx)">${SEL?'Klaar':'Selecteren'}</button></div>`;
   h+=`<div class="card"><div class="hero">${ring(tot.k,t.kcal,tot.k>t.kcal?'var(--warn)':'var(--food)',kcalLabel(tot.k,t.kcal))}<div><div class="row sp sm"><span class="mut">Doel</span><b class="num">${t.kcal} kcal</b></div><div class="row sp sm"><span class="mut">Gegeten</span><b class="num">${R(tot.k)} kcal</b></div>${macroBar('Eiwit',tot.p,t.p,'var(--p)')}${macroBar('Koolhydraten',tot.c,t.c,'var(--c)')}${macroBar('Vet',tot.f,t.f,'var(--f)')}</div></div></div>`;
   MEALS.forEach((mn,m)=>{
     const items=d.food.map((e,i)=>({e,i})).filter(x=>x.e.m===m),mt=sumFood(items.map(x=>x.e));
-    h+=`<div class="card meal"><h3><span>${mn}</span>${SEL&&items.length?`<button class="ghost xs" data-a="selmeal" data-m="${m}" style="color:var(--food);padding:0">${items.every(x=>SEL.has(x.i))?'Niets':'Alles'}</button>`:''}<span class="num sm mut">${R(mt.k)} kcal</span></h3>${items.map(({e,i})=>{const it=itemTot(e);return `<button class="li${SEL&&SEL.has(i)?' sel':''}" data-a="${SEL?'seltog':'editfood'}" data-i="${i}">${SEL?`<span class="selc" aria-hidden="true">${SEL.has(i)?'✓':''}</span>`:''}${foodIco(e.n,36)}<span class="t"><b>${esc(e.n)}</b><small>${e.q?'snel toegevoegd':R(e.g)+' g'} · E ${R(it.p)} · K ${R(it.c)} · V ${R(it.f)}</small></span><span class="num">${R(it.k)}</span></button>`}).join('')}${SEL?'':`<div class="row sp"><button class="ghost" data-a="addfood" data-m="${m}">+ Toevoegen</button>${items.length?`<button class="ghost xs mut" data-a="fxfrom" data-m="${m}" style="color:var(--mut)">Bewaar als vaste maaltijd</button>`:prevMeal(m)?`<button class="ghost xs" data-a="cpmeal" data-m="${m}" style="color:var(--mut)">↻ Zelfde als ${prevMeal(m).lbl}</button>`:''}</div>`}</div>`;
+    h+=`<div class="card meal"><h3><span>${mn}</span>${SEL&&items.length?`<button class="ghost xs" data-a="selmeal" data-m="${m}" style="color:var(--foodtx);padding:0">${items.every(x=>SEL.has(x.i))?'Niets':'Alles'}</button>`:''}<span class="num sm mut">${R(mt.k)} kcal</span></h3>${items.map(({e,i})=>{const it=itemTot(e);return `<button class="li${SEL&&SEL.has(i)?' sel':''}" data-a="${SEL?'seltog':'editfood'}" data-i="${i}">${SEL?`<span class="selc" aria-hidden="true">${SEL.has(i)?'✓':''}</span>`:''}${foodIco(e.n,36)}<span class="t"><b>${esc(e.n)}</b><small>${e.q?'snel toegevoegd':R(e.g)+' g'} · E ${R(it.p)} · K ${R(it.c)} · V ${R(it.f)}</small></span><span class="num">${R(it.k)}</span></button>`}).join('')}${SEL?'':`<div class="row sp"><button class="ghost" data-a="addfood" data-m="${m}">+ Toevoegen</button>${items.length?`<button class="ghost xs mut" data-a="fxfrom" data-m="${m}" style="color:var(--mut)">Bewaar als vaste maaltijd</button>`:prevMeal(m)?`<button class="ghost xs" data-a="cpmeal" data-m="${m}" style="color:var(--mut)">↻ Zelfde als ${prevMeal(m).lbl}</button>`:''}</div>`}</div>`;
   });
   if(SEL){const n=SEL.size,st=sumFood([...SEL].map(i=>d.food[i]).filter(Boolean));h+=`<div class="selbar"><div class="row sp" style="margin-bottom:8px"><b>${n} geselecteerd</b><span class="num sm mut">${R(st.k)} kcal</span></div><div class="g3"><button data-a="selmove" ${n?'':'disabled'}>Verplaats</button><button class="grn" data-a="selfix" ${n?'':'disabled'}>Als maaltijd</button><button data-a="seldel" ${n?'':'disabled'}>Verwijder</button></div></div><div style="height:120px"></div>`;return h}
   h+=`<div class="g3"><button data-a="quick">Snel invoeren</button><button data-a="cpsheet">Kopieer dag</button><button data-a="ownfood">Eigen product</button></div><p class="xs mut" style="margin-top:12px">Waarden per 100 g zijn richtwaarden voor gangbare producten. Voor exact tellen: weeg je eten en voeg merkproducten toe via ‘Eigen product’ met de waarden van het etiket.</p>`;
@@ -950,9 +983,9 @@ function mealPlanView(){
 function vVoortgang(){
   const p=S.profile,t=targets(),ws=S.weights.slice().sort((a,b)=>a.d<b.d?-1:1);
   const cur=ws.length?ws[ws.length-1].kg:+p.kg||0,first=ws.length?ws[0].kg:cur;
-  let h=`<h1>Voortgang</h1><div class="card"><div class="g3"><div><span class="xs mut">Nu</span><div style="font-size:24px;font-weight:800" class="num">${cur?String(cur).replace('.',','):'–'} kg</div></div><div><span class="xs mut">Verschil</span><div style="font-size:24px;font-weight:800" class="num">${ws.length>1?((cur-first>0?'+':'')+(Math.round((cur-first)*10)/10)).replace('.',','):'–'}</div></div><div><span class="xs mut">BMI</span><div style="font-size:24px;font-weight:800" class="num">${p.cm&&cur?String(Math.round(cur/((p.cm/100)**2)*10)/10).replace('.',','):'–'}</div></div></div><div class="fig" style="margin-top:12px"><svg id="wchart" role="img" aria-label="Gewichtsverloop"></svg></div><div class="row" style="margin-top:10px"><input id="wdate" type="date" value="${today()}" style="width:150px"><input id="wkg" inputmode="decimal" placeholder="Gewicht (kg)"><button class="pri" data-a="addw">Opslaan</button></div></div>`;
+  let h=`<h1>Voortgang</h1><div class="card"><div class="g3"><div><span class="xs mut">Nu</span><div style="font-size:24px;font-weight:800" class="num">${cur?String(cur).replace('.',','):'–'} kg</div></div><div><span class="xs mut">Verschil</span><div style="font-size:24px;font-weight:800" class="num">${ws.length>1?((cur-first>0?'+':'')+(Math.round((cur-first)*10)/10)).replace('.',','):'–'}</div></div><div><span class="xs mut">BMI</span><div style="font-size:24px;font-weight:800" class="num">${p.cm&&cur?String(Math.round(cur/((p.cm/100)**2)*10)/10).replace('.',','):'–'}</div></div></div><div class="fig" style="margin-top:12px"><svg id="wchart" role="img" aria-label="Gewichtsverloop"></svg></div><div class="row" style="margin-top:10px"><input id="wdate" type="date" value="${today()}" style="width:140px;flex:none"><input id="wkg" inputmode="decimal" placeholder="Gewicht (kg)"><button class="pri" data-a="addw" style="flex:none">Opslaan</button></div></div>`;
   {const a=adaptive(),p2=S.profile,bt=baseTargets(),raw=baseTargets(true);
-   h+=`<h2>Je echte verbruik</h2><div class="card">${a.ok?`<div class="g3"><div><span class="xs mut">Trend per week</span><div style="font-size:22px;font-weight:800" class="num">${(a.rate>0?'+':'')+String(Math.round(a.rate*100)/100).replace('.',',')} kg</div></div><div><span class="xs mut">Gemiddeld gegeten</span><div style="font-size:22px;font-weight:800" class="num">${a.avgIn}</div></div><div><span class="xs mut">Echt verbruik</span><div style="font-size:22px;font-weight:800;color:var(--food)" class="num">${a.est}</div></div></div><p class="xs mut" style="margin:8px 0 0">Over ${Math.round(a.D)} dagen, uit je gewichtstrend en wat je logde. De formule schat ${a.model} kcal.</p>`:`<p class="sm" style="margin:0">Na 2 à 4 weken wegen en loggen berekent de app je echte verbruik en stelt je doel elke week bij.</p><p class="xs mut" style="margin:6px 0 0">${esc(a.why||'')}</p>`}
+   h+=`<h2>Je echte verbruik</h2><div class="card">${a.ok?`<div class="g3"><div><span class="xs mut">Trend per week</span><div style="font-size:22px;font-weight:800" class="num">${(a.rate>0?'+':'')+String(Math.round(a.rate*100)/100).replace('.',',')} kg</div></div><div><span class="xs mut">Gemiddeld gegeten</span><div style="font-size:22px;font-weight:800" class="num">${a.avgIn}</div></div><div><span class="xs mut">Echt verbruik</span><div style="font-size:22px;font-weight:800;color:var(--foodtx)" class="num">${a.est}</div></div></div><p class="xs mut" style="margin:8px 0 0">Over ${Math.round(a.D)} dagen, uit je gewichtstrend en wat je logde. De formule schat ${a.model} kcal.</p>`:`<p class="sm" style="margin:0">Na 2 à 4 weken wegen en loggen berekent de app je echte verbruik en stelt je doel elke week bij.</p><p class="xs mut" style="margin:6px 0 0">${esc(a.why||'')}</p>`}
    ${+p2.tdeeK&&+p2.tdeeK!==1?`<p class="xs" style="margin:8px 0 0"><span class="badge ok">Bijgesteld</span> Je doel gebruikt ${Math.round(bt.tdee)} kcal verbruik in plaats van ${Math.round(raw.tdee)} (formule).</p><button class="ghost xs" data-a="cireset" style="padding-left:0">Terug naar de formule</button>`:''}${a.ok&&Math.abs(a.k-(+p2.tdeeK||1))>0.02?`<button class="ghost xs" data-a="cinow" style="padding-left:0">Doel nu bijstellen naar ${a.est} kcal verbruik</button>`:''}</div>`;}
   {let wsum=0,wb='';const wg=waterGoal();for(let i=6;i>=0;i--){const ds=addDays(today(),-i),ml=wml(peekDay(ds));wsum+=ml;wb+=`<div class="wbar"><span class="mut">${DOW[wdOf(ds)]}</span><div class="bar"><i style="width:${Math.min(100,ml/wg*100)}%;background:#3b9eff"></i></div><span class="num" style="text-align:right">${(ml/1000).toFixed(1).replace('.',',')} L</span></div>`}
    h+=`<h2>Water afgelopen 7 dagen</h2><div class="card">${wb}<p class="xs mut" style="margin:6px 0 0">Gemiddeld ${(wsum/7000).toFixed(1).replace('.',',')} L per dag · doel ${(wg/1000).toFixed(1).replace('.',',')} L</p></div>`;
@@ -1007,7 +1040,7 @@ function vProfiel(){
   h+=`<h2>Back-up</h2><div class="card"><p class="sm" style="margin-top:0">${IN_CLAUDE?'Je gegevens staan in je Claude-account en op dit toestel.':'Je gegevens staan alleen op deze telefoon, in deze browser.'} ${lb?`Laatste back-up: ${lb}.`:'Je hebt nog geen back-up gemaakt.'}</p><div class="g2"><button class="pri" data-a="exportfile">Back-up bewaren</button><button data-a="importfile">Back-up terugzetten</button></div><p class="xs mut" style="margin:10px 0 0">Op de iPhone kies je bij bewaren voor "Bewaar in Bestanden" (bijv. iCloud Drive). Terugzetten doe je door dat bestand weer te kiezen.</p>${IN_CLAUDE?'':`<p class="xs mut" style="margin:8px 0 0"><b>Tip:</b> open de app altijd op dezelfde manier. Het icoon op je beginscherm en Safari bewaren elk hun eigen gegevens. Safari kan gegevens wissen van websites die je een week niet opent; vanaf het beginscherm gebeurt dat niet.</p>`}<button class="full" style="margin-top:10px;color:var(--warn)" data-a="wipeall">Alle gegevens wissen en opnieuw beginnen</button><details style="margin-top:10px"><summary class="xs mut">Back-up als tekst kopiëren of plakken</summary><div class="g2" style="margin-top:8px"><button data-a="export">Kopieer tekst</button><button data-a="import">Plak tekst</button></div></details></div>`;
   return h;
 }
-function calcHtml(){const t=targets();return `<div class="g3"><div><span class="xs mut">Ruststofwisseling</span><div style="font-size:22px;font-weight:800" class="num">${t.bmr}</div></div><div><span class="xs mut">Verbruik per dag</span><div style="font-size:22px;font-weight:800" class="num">${t.tdee}</div></div><div><span class="xs mut">Jouw doel</span><div style="font-size:22px;font-weight:800;color:var(--food)" class="num">${t.kcal}</div></div></div><p class="sm" style="margin:10px 0 0">Eiwit <b>${t.p} g</b> · Koolhydraten <b>${t.c} g</b> · Vet <b>${t.f} g</b></p><p class="xs mut" style="margin:6px 0 0">Mifflin-St Jeor formule × activiteit. Afvallen: ca. 20% (max. 750 kcal) onder je verbruik. Spieropbouw: ca. 10% (max. 300 kcal) erboven.</p>`}
+function calcHtml(){const t=targets();return `<div class="g3"><div><span class="xs mut">Ruststofwisseling</span><div style="font-size:22px;font-weight:800" class="num">${t.bmr}</div></div><div><span class="xs mut">Verbruik per dag</span><div style="font-size:22px;font-weight:800" class="num">${t.tdee}</div></div><div><span class="xs mut">Jouw doel</span><div style="font-size:22px;font-weight:800;color:var(--foodtx)" class="num">${t.kcal}</div></div></div><p class="sm" style="margin:10px 0 0">Eiwit <b>${t.p} g</b> · Koolhydraten <b>${t.c} g</b> · Vet <b>${t.f} g</b></p><p class="xs mut" style="margin:6px 0 0">Mifflin-St Jeor formule × activiteit. Afvallen: ca. 20% (max. 750 kcal) onder je verbruik. Spieropbouw: ca. 10% (max. 300 kcal) erboven.</p>`}
 
 /* ---------- Voedingsmiddel-sheets ---------- */
 let FS={m:0,date:today(),sel:null,edit:null};
@@ -1032,7 +1065,7 @@ function foodList(q){
 const foodRow=f=>`<button class="li" data-a="pickfood" data-n="${esc(f.n)}">${foodIco(f.n,36)}<span class="t"><b>${esc(f.n)}</b><small>${f.k} kcal per 100 g${f.pn&&f.pg?` · 1 ${esc(f.pn)} = ${f.pg} g`:''}${f.own?' · eigen':''}</small></span><span class="mut">›</span></button>`;
 function amountSheet(f,g,m,editIdx){
   FS.sel=f;FS.edit=editIdx;
-  sheet(`<h3>${esc(f.n)}</h3><div class="row sp" style="align-items:center"><p class="xs mut" style="margin:0">Per 100 g: ${f.k} kcal · E ${f.p} · K ${f.c} · V ${f.f}</p>${FS.mode==='fx'?'':`<button class="ghost" data-a="pin" data-n="${esc(f.n)}" id="pinb" style="color:var(--food)">${(S.pins||[]).includes(f.n)?'★ Favoriet':'☆ Favoriet'}</button>`}</div><label class="f"><span>Hoeveelheid (gram)</span><input id="fg" inputmode="decimal" value="${g}" data-in="fg"></label>${f.pg?`<div class="chips">${[0.5,1,2,3].map(n=>`<button class="chip" data-a="fportion" data-g="${Math.round(f.pg*n)}">${String(n).replace('.',',')} ${esc(f.pn)}</button>`).join('')}</div>`:''}<div ${FS.mode==='fx'?'hidden':''}><p class="sm" style="margin:10px 0 6px;font-weight:600">${editIdx!=null?'Maaltijd (tik om te verplaatsen)':'Maaltijd'}</p><input type="hidden" id="fm" value="${+m}"><div class="mvchips">${MEALS.map((x,i)=>`<button class="chip ${i===+m?'on':''}" data-a="fmset" data-v="${i}">${x}</button>`).join('')}</div></div><div class="card" id="fprev">${amountPrev(f,g)}</div><div class="g2">${editIdx!=null?'<button data-a="delfood">Verwijderen</button>':'<button data-a="backfood">Terug</button>'}<button class="grn" data-a="savefood">${editIdx!=null?'Opslaan':'Toevoegen'}</button></div>`);
+  sheet(`<h3>${esc(f.n)}</h3><div class="row sp" style="align-items:center"><p class="xs mut" style="margin:0">Per 100 g: ${f.k} kcal · E ${f.p} · K ${f.c} · V ${f.f}</p>${FS.mode==='fx'?'':`<button class="ghost" data-a="pin" data-n="${esc(f.n)}" id="pinb" style="color:var(--foodtx)">${(S.pins||[]).includes(f.n)?'★ Favoriet':'☆ Favoriet'}</button>`}</div><label class="f"><span>Hoeveelheid (gram)</span><input id="fg" inputmode="decimal" value="${g}" data-in="fg"></label>${f.pg?`<div class="chips">${[0.5,1,2,3].map(n=>`<button class="chip" data-a="fportion" data-g="${Math.round(f.pg*n)}">${String(n).replace('.',',')} ${esc(f.pn)}</button>`).join('')}</div>`:''}<div ${FS.mode==='fx'?'hidden':''}><p class="sm" style="margin:10px 0 6px;font-weight:600">${editIdx!=null?'Maaltijd (tik om te verplaatsen)':'Maaltijd'}</p><input type="hidden" id="fm" value="${+m}"><div class="mvchips">${MEALS.map((x,i)=>`<button class="chip ${i===+m?'on':''}" data-a="fmset" data-v="${i}">${x}</button>`).join('')}</div></div><div class="card" id="fprev">${amountPrev(f,g)}</div><div class="g2">${editIdx!=null?'<button data-a="delfood">Verwijderen</button>':'<button data-a="backfood">Terug</button>'}<button class="grn" data-a="savefood">${editIdx!=null?'Opslaan':'Toevoegen'}</button></div>`);
 }
 const amountPrev=(f,g)=>{g=parseFloat(String(g).replace(',','.'))||0;return `<div class="row sp"><b>Totaal</b><b class="num">${R(f.k*g/100)} kcal</b></div><p class="xs mut" style="margin:4px 0 0">Eiwit ${Math.round(f.p*g/10)/10} g · Koolhydraten ${Math.round(f.c*g/10)/10} g · Vet ${Math.round(f.f*g/10)/10} g</p>`};
 
